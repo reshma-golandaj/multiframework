@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ESG Compass{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  {% if user.is_authenticated %}
+    <header class="nav">
+      <a class="brand" href="{% url 'dashboard' %}">ESG Compass</a>
+      <nav aria-label="Main navigation">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'create-report' %}">Create report</a>
+        <button id="logout-button" class="link-button" type="button">Sign out</button>
+      </nav>
+    </header>
+  {% endif %}
+  <main class="page">
+    {% if messages %}
+      {% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% if user.is_authenticated %}<script src="{% static 'js/dashboard.js' %}"></script>{% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

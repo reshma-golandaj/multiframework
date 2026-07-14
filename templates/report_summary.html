@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block content %}
+  <section id="report-summary" class="summary-card" data-report-id="{{ report.id }}">
+    <p class="eyebrow">REPORT SUMMARY</p>
+    <h1>{{ report.reporting_year }}</h1>
+    <p class="status {{ report.status }}">{{ report.status|title }}</p>
+    {% if report.status == 'submitted' %}
+      <p>Your report has been submitted. Its answers are stored once per canonical datapoint and apply to every mapped framework.</p>
+    {% else %}
+      <p>This report is still a draft. Complete the questionnaire and submit it when you are ready.</p>
+      <a class="button" href="{% url 'questionnaire' report.id %}">Continue questionnaire</a>
+    {% endif %}
+    <a class="button secondary" href="{% url 'dashboard' %}">Back to dashboard</a>
+  </section>
+  <section id="answer-summary" class="answer-summary" aria-live="polite"></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/report.js' %}"></script>{% endblock %}
